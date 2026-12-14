@@ -161,6 +161,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .days button[aria-selected=true]{background:var(--selected-tab);color:var(--selected-tab-text);border-bottom-color:transparent}
 .days button[aria-selected=true] small,.days button[aria-selected=true] small.when{color:var(--selected-tab-text)}
 .days button[aria-selected=true] .tick{color:var(--selected-tab-text)}
+/* header row never wider than the screen: the status pill shrinks first, then the week picker */
+html{overflow-x:clip}
+.wksel{flex:0 1 auto;min-width:0}
+#weeks{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .pill{flex:0 4 auto;min-width:6.5rem;max-width:9.5rem}.pill .pl,.pill .ps{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
