@@ -166,6 +166,11 @@ html{overflow-x:clip}
 .wksel{flex:0 1 auto;min-width:0}
 #weeks{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brand .pill{flex:0 4 auto;min-width:6.5rem;max-width:9.5rem}.pill .pl,.pill .ps{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* header slides away while scrolling down, back on scroll up */
+.appbar{transition:transform .25s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.appbar.away{transform:translateY(-100%)}
+.appbar:has(:focus-visible){transform:none}
+@media (prefers-reduced-motion:reduce){.appbar{transition:none}}
 </style>
 </head>
 <body>
@@ -459,6 +464,13 @@ $('pill').addEventListener('click',()=>syncSheet());
 
 render();status();connect();
 }
+
+// hide the header while scrolling down, bring it back on any scroll up
+(()=>{const bar=document.querySelector('.appbar');let last=Math.max(0,window.scrollY),busy=false;
+  addEventListener('scroll',()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{
+    const y=Math.max(0,window.scrollY),d=y-last,top=y<bar.offsetHeight;
+    if(top)bar.classList.remove('away');else if(d>6)bar.classList.add('away');else if(d<-6)bar.classList.remove('away');
+    if(top||Math.abs(d)>6)last=y;busy=false})},{passive:true})})();
 </script>
 </body>
 </html>
