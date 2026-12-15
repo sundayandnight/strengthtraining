@@ -166,11 +166,11 @@ html{overflow-x:clip}
 .wksel{flex:0 1 auto;min-width:0}
 #weeks{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brand .pill{flex:0 4 auto;min-width:6.5rem;max-width:9.5rem}.pill .pl,.pill .ps{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-/* header slides away while scrolling down, back on scroll up */
-.appbar{transition:transform .25s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.appbar.away{transform:translateY(-100%)}
+/* header eases up out of view while scrolling down, eases back in on scroll up */
+.appbar{transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
+.appbar.away{transform:translateY(-100%);transition:transform .38s cubic-bezier(.45,0,.55,1)}
 .appbar:has(:focus-visible){transform:none}
-@media (prefers-reduced-motion:reduce){.appbar{transition:none}}
+@media (prefers-reduced-motion:reduce){.appbar,.appbar.away{transition:opacity .3s ease}.appbar.away{transform:translateY(-100%);opacity:0}}
 </style>
 </head>
 <body>
